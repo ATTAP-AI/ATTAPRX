@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<script src="https://attap.ai/attap-gate.js?v=20261221-lost1" data-agent="ATTAP Rx" data-ai="off" data-sso="on"></script>
+<script src="https://attap.ai/attap-gate.js?v=20261225-back1" data-agent="ATTAP Rx" data-ai="off" data-sso="on"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
@@ -98,7 +98,7 @@
   .stat { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
   .stat strong { color: var(--text); }
 
-  main { max-width: 1280px; margin: 18px auto 60px; padding: 0 24px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+  main { max-width: 1280px; margin: 18px auto 60px; padding: 0 24px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
   .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); opacity: 0.6; }
   .card.has-free::before { background: linear-gradient(90deg, var(--free), var(--accent-2)); opacity: 0.9; }
@@ -116,6 +116,14 @@
     border: 1px solid transparent; text-decoration: none; color: inherit;
   }
   .price-row:hover { background: #232f5e; }
+  /* On a phone the note goes under the name and the price, so the row fits its card. */
+  .prices { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 460px) {
+    .price-row { grid-template-columns: auto minmax(0, 1fr); }
+    .price-row .pill { justify-self: start; }
+    .price-row .price-amount { grid-row: 1; grid-column: 2; justify-self: end; }
+    .price-row .price-meta { grid-column: 1 / -1; overflow-wrap: anywhere; }
+  }
   .price-row.best { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(255,209,102,0.1) inset; }
   .price-row.free { border-color: var(--free); background: linear-gradient(135deg, rgba(0,224,138,0.10), rgba(108,208,255,0.05)); }
 
